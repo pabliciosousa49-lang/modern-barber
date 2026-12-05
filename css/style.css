@@ -130,7 +130,21 @@ img { display: block; max-width: 100%; }
 .sobre__texto > p:not(.texto-superior) { max-width: 520px; color: var(--cor-texto-suave); }
 
 /* ==================================================
-   6. SERVIÇOS
+   6. EQUIPE
+================================================== */
+.equipe { background: #11100e; }
+.equipe__grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cartao-profissional { overflow: hidden; border: 1px solid #ffffff1b; border-radius: 12px; background: linear-gradient(160deg, #1b1916, #12110f); transition: transform var(--transicao-padrao), border-color var(--transicao-padrao); }
+.cartao-profissional:hover { transform: translateY(-5px); border-color: var(--cor-destaque); }
+.cartao-profissional__foto { width: 100%; height: 320px; object-fit: cover; object-position: center 24%; background: #201d19; }
+.cartao-profissional__conteudo { padding: 24px; }
+.cartao-profissional__especialidade { margin: 0; color: var(--cor-destaque); font-size: .68rem; font-weight: 700; letter-spacing: .16em; }
+.cartao-profissional h3 { margin: 10px 0; font-size: 1.35rem; }
+.cartao-profissional__conteudo > p:not(.cartao-profissional__especialidade) { min-height: 76px; margin: 0; color: #ffffff; font-size: .9rem; }
+.cartao-profissional__selo { display: inline-block; margin-top: 20px; padding: 6px 10px; border: 1px solid #c69b6255; border-radius: 20px; color: #dfb77f; font-size: .68rem; letter-spacing: .04em; }
+
+/* ==================================================
+   7. SERVIÇOS
 ================================================== */
 .servicos { background: var(--cor-superficie); }
 .cabecalho-secao { max-width: 650px; margin: 0 auto 48px; text-align: center; }
@@ -145,7 +159,7 @@ img { display: block; max-width: 100%; }
 .cartao-servico__detalhe { display: block; margin-top: 24px; }
 
 /* ==================================================
-   7. CARROSSEL DE CORTES
+   8. CARROSSEL DE CORTES
 ================================================== */
 .cortes { overflow: hidden; background: #151310; }
 .cortes__cabecalho { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
@@ -160,7 +174,7 @@ img { display: block; max-width: 100%; }
 .corte-card img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom-rolagem, 1)); transform-origin: center; transition: transform 100ms linear; }
 
 /* ==================================================
-   8. DEPOIMENTOS
+   9. DEPOIMENTOS
 ================================================== */
 .depoimentos { background: #12110f; }
 .depoimentos .cabecalho-secao { margin-bottom: 32px; }
@@ -176,7 +190,7 @@ img { display: block; max-width: 100%; }
 .depoimentos__controle:hover { background: var(--cor-destaque); color: #17120d; }
 
 /* ==================================================
-   9. GALERIA
+   10. GALERIA
 ================================================== */
 .galeria__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .galeria__item { min-height: 280px; margin: 0; overflow: hidden; transition: transform var(--transicao-padrao); }
@@ -184,7 +198,7 @@ img { display: block; max-width: 100%; }
 .galeria__item:hover { transform: translateY(-5px); }
 
 /* ==================================================
-   10. CONTATO E RODAPÉ
+   11. CONTATO E RODAPÉ
 ================================================== */
 .contato { background: #201b16; text-align: center; }
 .contato__conteudo > p:not(.texto-superior, .contato__aviso) { color: var(--cor-texto-suave); }
@@ -195,19 +209,19 @@ img { display: block; max-width: 100%; }
 .rodape p, .rodape__conteudo > a:last-child { color: var(--cor-texto-suave); font-size: .78rem; }
 
 /* ==================================================
-   11. ANIMAÇÕES DE SCROLL
+   12. ANIMAÇÕES DE SCROLL
 ================================================== */
 .animar-ao-rolar { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms ease; }
 .animar-ao-rolar.visivel { opacity: 1; transform: translateY(0); }
-.servicos__grade > :nth-child(2), .depoimentos__lista > :nth-child(2), .galeria__grade > :nth-child(2) { transition-delay: 100ms; }
-.servicos__grade > :nth-child(3), .depoimentos__lista > :nth-child(3), .galeria__grade > :nth-child(3) { transition-delay: 200ms; }
+.equipe__grade > :nth-child(2), .servicos__grade > :nth-child(2), .depoimentos__lista > :nth-child(2), .galeria__grade > :nth-child(2) { transition-delay: 100ms; }
+.equipe__grade > :nth-child(3), .servicos__grade > :nth-child(3), .depoimentos__lista > :nth-child(3), .galeria__grade > :nth-child(3) { transition-delay: 200ms; }
 .galeria__grade > :nth-child(4) { transition-delay: 100ms; }
 .galeria__grade > :nth-child(5) { transition-delay: 200ms; }
 .galeria__grade > :nth-child(6) { transition-delay: 300ms; }
 @keyframes surgir { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ==================================================
-   12. RESPONSIVIDADE
+   13. RESPONSIVIDADE
 ================================================== */
 @media (max-width: 900px) {
   .barber-pole { right: 0; left: auto; width: 16px; padding: 0 3px; }
@@ -222,6 +236,7 @@ img { display: block; max-width: 100%; }
   .hero__conteudo { grid-template-columns: minmax(0, 1fr) minmax(220px, .65fr); gap: 32px; }
   .hero__video { height: min(48svh, 460px); min-height: 280px; }
   .hero__titulo { font-size: clamp(3rem, 7vw, 4.8rem); }
+  .equipe__grade { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .servicos__grade { grid-template-columns: 1fr 1fr; }
   .depoimentos__lista { grid-template-columns: 1fr; }
   .depoimento:not(:first-child) { display: none; }
@@ -250,6 +265,8 @@ img { display: block; max-width: 100%; }
   .sobre__grade { grid-template-columns: 1fr; }
   .sobre__imagem { min-height: 330px; }
   .sobre__imagem img { min-height: 330px; }
+  .equipe__grade { grid-template-columns: 1fr; }
+  .cartao-profissional__foto { height: 360px; }
   .servicos__grade { grid-template-columns: 1fr; }
   .depoimentos__carrossel { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 8px; }
   .depoimento { min-height: 150px; padding: 16px; }

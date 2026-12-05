@@ -253,7 +253,7 @@ function configurarCarrosselCortes() {
 /** Revela elementos quando entram na área visível da tela. */
 function configurarAnimacoesDeRolagem() {
   const elementos = document.querySelectorAll(
-    ".sobre__texto, .sobre__imagem, .cabecalho-secao, .cartao-servico, .cortes__trilho, .corte-card, .depoimentos__carrossel, .depoimento, .galeria__item, .contato__conteudo"
+    ".sobre__texto, .sobre__imagem, .cabecalho-secao, .cartao-profissional, .cartao-servico, .cortes__trilho, .corte-card, .depoimentos__carrossel, .depoimento, .galeria__item, .contato__conteudo"
   );
 
   if (
