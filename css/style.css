@@ -96,7 +96,7 @@ img { display: block; max-width: 100%; }
   background:
     linear-gradient(90deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.72) 48%, rgba(10,10,10,.2) 100%),
     linear-gradient(0deg, var(--cor-fundo), transparent 35%),
-    url("../assets/images/hero.jpg") center 40% / cover no-repeat;
+    url("../assets/images/banner.png") center 40% / cover no-repeat;
 }
 .hero__conteudo { position: relative; z-index: 1; padding-block: 70px; }
 .hero__etiqueta { animation: surgir 800ms both; }
@@ -109,7 +109,8 @@ img { display: block; max-width: 100%; }
    5. SOBRE
 ================================================== */
 .sobre__grade { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
-.sobre__imagem { min-height: 500px; }
+.sobre__imagem { min-height: 500px; overflow: hidden; }
+.sobre__imagem img { width: 100%; height: 100%; min-height: 500px; object-fit: cover; }
 .imagem-reserva { display: grid; place-items: center; background: #26231f; color: #8e8579; border: 1px dashed #655b4e; }
 .sobre__texto > p:not(.texto-superior) { max-width: 520px; color: var(--cor-texto-suave); }
 
@@ -130,8 +131,9 @@ img { display: block; max-width: 100%; }
 /* ==================================================
    7. GALERIA
 ================================================== */
-.galeria__grade { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
-.galeria__item { min-height: 330px; overflow: hidden; transition: transform var(--transicao-padrao); }
+.galeria__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.galeria__item { min-height: 280px; margin: 0; overflow: hidden; transition: transform var(--transicao-padrao); }
+.galeria__item img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
 .galeria__item:hover { transform: translateY(-5px); }
 
 /* ==================================================
@@ -176,9 +178,11 @@ img { display: block; max-width: 100%; }
   .hero__rolagem { display: none; }
   .sobre__grade { grid-template-columns: 1fr; }
   .sobre__imagem { min-height: 330px; }
-  .servicos__grade, .galeria__grade { grid-template-columns: 1fr; }
+  .sobre__imagem img { min-height: 330px; }
+  .servicos__grade { grid-template-columns: 1fr; }
+  .galeria__grade { grid-template-columns: 1fr 1fr; }
   .cartao-servico { min-height: auto; }
-  .galeria__item { min-height: 280px; }
+  .galeria__item, .galeria__item img { min-height: 220px; }
   .rodape__conteudo { align-items: flex-start; flex-direction: column; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

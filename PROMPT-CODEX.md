@@ -46,6 +46,6 @@ As imagens serão anexadas por mim no contexto do Codex. Use os arquivos de imag
 - HTML semântico e acessível.
 - Responsividade consistente.
 - Animações suaves e sem prejudicar a navegação.
-- Nenhuma dependência ou funcionalidade desnecessária.
+- Nenhuma dependência ou funcionalidade desnecessária
 
 **Importante:** não comece redesenhando livremente. Primeiro observe e descreva a referência; depois implemente com base no que realmente foi observado.
