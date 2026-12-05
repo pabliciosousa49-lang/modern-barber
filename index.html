@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Barbearia — estilo, cuidado e personalidade.">
+  <title>Barbearia | Estilo e personalidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho" id="inicio">
+    <div class="container cabecalho__conteudo">
+      <a class="marca" href="#inicio" aria-label="Voltar ao início">BARBEARIA<span>.</span></a>
+
+      <button class="menu__botao" id="botao-menu" type="button"
+        aria-label="Abrir menu" aria-expanded="false" aria-controls="navegacao-principal">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="navegacao" id="navegacao-principal" aria-label="Navegação principal">
+        <a class="navegacao__link" href="#inicio">Início</a>
+        <a class="navegacao__link" href="#sobre">A barbearia</a>
+        <a class="navegacao__link" href="#servicos">Serviços</a>
+        <a class="navegacao__link" href="#galeria">Galeria</a>
+        <a class="navegacao__link" href="#contato">Contato</a>
+      </nav>
+
+      <a class="botao botao--destaque cabecalho__agendamento" href="#contato">Agendar horário</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero secao" id="hero">
+      <div class="hero__imagem" aria-hidden="true"></div>
+      <div class="container hero__conteudo">
+        <p class="texto-superior hero__etiqueta">TRADIÇÃO • ESTILO • PERSONALIDADE</p>
+        <h1 class="hero__titulo">Seu estilo começa<br>na <span>barbearia.</span></h1>
+        <p class="hero__descricao">Uma experiência de cuidado, precisão e personalidade em cada detalhe.</p>
+        <div class="hero__acoes">
+          <a class="botao botao--destaque" href="#contato">Agende seu horário</a>
+          <a class="botao botao--contorno" href="#servicos">Conheça os serviços</a>
+        </div>
+      </div>
+      <a class="hero__rolagem" href="#sobre" aria-label="Rolar para a próxima seção">ROLE PARA DESCOBRIR ↓</a>
+    </section>
+
+    <section class="sobre secao" id="sobre">
+      <div class="container sobre__grade">
+        <div class="sobre__imagem imagem-reserva" data-imagem="sobre">
+          <!-- Substitua pelo elemento img quando adicionar sua fotografia. -->
+          <span>Imagem da barbearia</span>
+        </div>
+        <div class="sobre__texto">
+          <p class="texto-superior">SOBRE NÓS</p>
+          <h2 class="titulo-secao">Mais que um corte.<br><span>Uma experiência.</span></h2>
+          <p>Um espaço pensado para quem valoriza qualidade, autenticidade e atenção aos detalhes. Personalize este texto com a história e os diferenciais da barbearia.</p>
+          <a class="link-seta" href="#contato">Conheça nosso espaço <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="servicos secao" id="servicos">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="texto-superior">O QUE FAZEMOS</p>
+          <h2 class="titulo-secao">Nossos <span>serviços</span></h2>
+          <p>Escolha o cuidado ideal para você.</p>
+        </div>
+        <div class="servicos__grade">
+          <article class="cartao-servico">
+            <span class="cartao-servico__numero">01</span>
+            <h3>Corte de cabelo</h3>
+            <p>Cortes clássicos e contemporâneos com atenção ao seu estilo.</p>
+            <span class="cartao-servico__detalhe">A partir de R$ 00,00</span>
+          </article>
+          <article class="cartao-servico">
+            <span class="cartao-servico__numero">02</span>
+            <h3>Barba</h3>
+            <p>Modelagem e acabamento para valorizar sua personalidade.</p>
+            <span class="cartao-servico__detalhe">A partir de R$ 00,00</span>
+          </article>
+          <article class="cartao-servico">
+            <span class="cartao-servico__numero">03</span>
+            <h3>Combo</h3>
+            <p>Uma experiência completa de cuidado e estilo.</p>
+            <span class="cartao-servico__detalhe">A partir de R$ 00,00</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="galeria secao" id="galeria">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <p class="texto-superior">NOSSO AMBIENTE</p>
+          <h2 class="titulo-secao">Estilo em cada <span>detalhe</span></h2>
+        </div>
+        <div class="galeria__grade">
+          <div class="galeria__item imagem-reserva" data-imagem="galeria-1"><span>Foto 01</span></div>
+          <div class="galeria__item imagem-reserva" data-imagem="galeria-2"><span>Foto 02</span></div>
+          <div class="galeria__item imagem-reserva" data-imagem="galeria-3"><span>Foto 03</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contato secao" id="contato">
+      <div class="container contato__conteudo">
+        <p class="texto-superior">VAMOS CONVERSAR?</p>
+        <h2 class="titulo-secao">Seu próximo visual<br>começa <span>aqui.</span></h2>
+        <p>Entre em contato e agende seu horário.</p>
+        <a class="botao botao--destaque" id="link-agendamento" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+        <p class="contato__aviso">Edite o número do WhatsApp antes de publicar.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <a class="marca" href="#inicio">BARBEARIA<span>.</span></a>
+      <p>© <span id="ano-atual"></span> Barbearia. Todos os direitos reservados.</p>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
