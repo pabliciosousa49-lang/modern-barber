@@ -129,7 +129,23 @@ img { display: block; max-width: 100%; }
 .cartao-servico__detalhe { display: block; margin-top: 24px; }
 
 /* ==================================================
-   7. GALERIA
+   7. DEPOIMENTOS
+================================================== */
+.depoimentos { background: #12110f; }
+.depoimentos .cabecalho-secao { margin-bottom: 32px; }
+.depoimentos .titulo-secao { font-size: clamp(2rem, 4vw, 3rem); }
+.depoimentos__carrossel { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 12px; }
+.depoimentos__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.depoimento { display: flex; min-width: 0; min-height: 132px; align-items: center; gap: 18px; padding: 18px; border: 1px solid #ffffff12; border-radius: 14px; background: linear-gradient(135deg, #1c1915, #11100e); }
+.depoimento__avatar { display: grid; width: 50px; height: 50px; flex: 0 0 50px; place-items: center; border: 2px solid #c69b6266; border-radius: 50%; background: #373027; color: var(--cor-destaque-hover); font-size: .8rem; font-weight: 700; }
+.depoimento__texto p { margin: 0 0 7px; color: #e5e0d8; font-size: .78rem; line-height: 1.45; }
+.depoimento__estrelas { color: var(--cor-destaque); font-size: .84rem; letter-spacing: .1em; line-height: 1; }
+.depoimento h3 { margin: 4px 0 0; color: #c9c2b8; font-size: .72rem; font-weight: 500; }
+.depoimentos__controle { display: grid; width: 36px; height: 36px; place-items: center; padding: 0; border: 1px solid #c69b6277; border-radius: 50%; background: transparent; color: var(--cor-destaque); font-size: 1.5rem; cursor: pointer; transition: background var(--transicao-padrao), color var(--transicao-padrao); }
+.depoimentos__controle:hover { background: var(--cor-destaque); color: #17120d; }
+
+/* ==================================================
+   8. GALERIA
 ================================================== */
 .galeria__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .galeria__item { min-height: 280px; margin: 0; overflow: hidden; transition: transform var(--transicao-padrao); }
@@ -137,7 +153,7 @@ img { display: block; max-width: 100%; }
 .galeria__item:hover { transform: translateY(-5px); }
 
 /* ==================================================
-   8. CONTATO E RODAPÉ
+   9. CONTATO E RODAPÉ
 ================================================== */
 .contato { background: #201b16; text-align: center; }
 .contato__conteudo > p:not(.texto-superior, .contato__aviso) { color: var(--cor-texto-suave); }
@@ -148,20 +164,22 @@ img { display: block; max-width: 100%; }
 .rodape p, .rodape__conteudo > a:last-child { color: var(--cor-texto-suave); font-size: .78rem; }
 
 /* ==================================================
-   9. ANIMAÇÕES DE SCROLL
+   10. ANIMAÇÕES DE SCROLL
 ================================================== */
 .animar-ao-rolar { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms ease; }
 .animar-ao-rolar.visivel { opacity: 1; transform: translateY(0); }
 @keyframes surgir { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ==================================================
-   10. RESPONSIVIDADE
+   11. RESPONSIVIDADE
 ================================================== */
 @media (max-width: 900px) {
   .navegacao { gap: 16px; }
   .cabecalho__agendamento { display: none; }
   .sobre__grade { gap: 36px; }
   .servicos__grade { grid-template-columns: 1fr 1fr; }
+  .depoimentos__lista { grid-template-columns: 1fr; }
+  .depoimento:not(:first-child) { display: none; }
 }
 @media (max-width: 700px) {
   :root { --altura-cabecalho: 70px; }
@@ -180,6 +198,8 @@ img { display: block; max-width: 100%; }
   .sobre__imagem { min-height: 330px; }
   .sobre__imagem img { min-height: 330px; }
   .servicos__grade { grid-template-columns: 1fr; }
+  .depoimentos__carrossel { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 8px; }
+  .depoimento { min-height: 150px; padding: 16px; }
   .galeria__grade { grid-template-columns: 1fr 1fr; }
   .cartao-servico { min-height: auto; }
   .galeria__item, .galeria__item img { min-height: 220px; }

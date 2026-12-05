@@ -5,6 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   configurarMenuMobile();
   configurarAnoAtual();
+  configurarCarrosselDepoimentos();
   configurarAnimacoesDeRolagem();
 });
 
@@ -43,10 +44,28 @@ function configurarAnoAtual() {
   if (elementoAno) elementoAno.textContent = new Date().getFullYear();
 }
 
+/** Permite percorrer os depoimentos com os controles laterais. */
+function configurarCarrosselDepoimentos() {
+  const lista = document.querySelector("#lista-depoimentos");
+  const controles = document.querySelectorAll(".depoimentos__controle");
+
+  if (!lista || !controles.length) return;
+
+  controles.forEach((controle) => {
+    controle.addEventListener("click", () => {
+      if (controle.dataset.direcao === "proximo") {
+        lista.append(lista.firstElementChild);
+      } else {
+        lista.prepend(lista.lastElementChild);
+      }
+    });
+  });
+}
+
 /** Revela elementos quando entram na área visível da tela. */
 function configurarAnimacoesDeRolagem() {
   const elementos = document.querySelectorAll(
-    ".sobre__texto, .sobre__imagem, .cabecalho-secao, .cartao-servico, .galeria__item, .contato__conteudo"
+    ".sobre__texto, .sobre__imagem, .cabecalho-secao, .cartao-servico, .depoimento, .galeria__item, .contato__conteudo"
   );
 
   if (!("IntersectionObserver" in window)) {
