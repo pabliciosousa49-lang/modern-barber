@@ -75,7 +75,7 @@ img { display: block; max-width: 100%; }
 .marca { font-size: 1.25rem; font-weight: 900; letter-spacing: .12em; }
 .marca span { color: var(--cor-destaque); }
 .navegacao { display: flex; align-items: center; gap: 28px; }
-.navegacao__link { color: #e0ddd7; font-size: .82rem; transition: color var(--transicao-padrao); }
+.navegacao__link { color: #e0ddd7; font-size: 1.05rem; font-weight: 700; transition: color var(--transicao-padrao); }
 .navegacao__link:hover { color: var(--cor-destaque); }
 .menu__botao { display: none; }
 .barber-pole { position: fixed; z-index: 25; top: 0; right: 0; bottom: 0; left: auto; width: 34px; height: 100vh; height: 100dvh; padding: 0 6px; cursor: pointer; touch-action: none; user-select: none; }
@@ -135,12 +135,13 @@ img { display: block; max-width: 100%; }
 .servicos { background: var(--cor-superficie); }
 .cabecalho-secao { max-width: 650px; margin: 0 auto 48px; text-align: center; }
 .cabecalho-secao > p:last-child { color: var(--cor-texto-suave); }
-.servicos__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.cartao-servico { min-height: 270px; padding: 34px; border: 1px solid #ffffff1b; transition: border-color var(--transicao-padrao), transform var(--transicao-padrao); }
+.servicos__grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.cartao-servico { min-height: 390px; padding: 0 24px 28px; overflow: hidden; border: 1px solid #ffffff1b; transition: border-color var(--transicao-padrao), transform var(--transicao-padrao); }
+.cartao-servico__imagem { width: calc(100% + 48px); height: 190px; margin: 0 -24px 22px; object-fit: cover; }
 .cartao-servico:hover { transform: translateY(-6px); border-color: var(--cor-destaque); }
 .cartao-servico__numero, .cartao-servico__detalhe { color: var(--cor-destaque); font-size: .78rem; letter-spacing: .1em; }
-.cartao-servico h3 { margin: 30px 0 10px; font-size: 1.45rem; }
-.cartao-servico p { min-height: 54px; color: var(--cor-texto-suave); font-size: .92rem; }
+.cartao-servico h3 { margin: 12px 0 10px; font-size: 1.3rem; }
+.cartao-servico p { min-height: 54px; color: #ffffff; font-size: .92rem; }
 .cartao-servico__detalhe { display: block; margin-top: 24px; }
 
 /* ==================================================
