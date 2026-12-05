@@ -129,7 +129,23 @@ img { display: block; max-width: 100%; }
 .cartao-servico__detalhe { display: block; margin-top: 24px; }
 
 /* ==================================================
-   7. DEPOIMENTOS
+   7. CARROSSEL DE CORTES
+================================================== */
+.cortes { overflow: hidden; background: #151310; }
+.cortes__cabecalho { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.cortes__cabecalho .cabecalho-secao { margin: 0 0 32px; text-align: left; }
+.cortes__cabecalho .titulo-secao { font-size: clamp(2rem, 4vw, 3rem); }
+.cortes__controles { display: flex; flex: 0 0 auto; gap: 10px; margin-bottom: 32px; }
+.cortes__controle { display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 1px solid #c69b6277; border-radius: 50%; background: transparent; color: var(--cor-destaque); font-size: 1.6rem; cursor: pointer; transition: background var(--transicao-padrao), color var(--transicao-padrao); }
+.cortes__controle:hover { background: var(--cor-destaque); color: #17120d; }
+.cortes__trilho { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 8px; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cortes__trilho::-webkit-scrollbar { display: none; }
+.corte-card { flex: 0 0 calc((100% - 36px) / 3); aspect-ratio: 3 / 4; margin: 0; overflow: hidden; border: 1px solid #ffffff18; border-radius: 12px; background: #201d19; scroll-snap-align: start; }
+.corte-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 450ms ease; }
+.corte-card:hover img { transform: scale(1.04); }
+
+/* ==================================================
+   8. DEPOIMENTOS
 ================================================== */
 .depoimentos { background: #12110f; }
 .depoimentos .cabecalho-secao { margin-bottom: 32px; }
@@ -145,7 +161,7 @@ img { display: block; max-width: 100%; }
 .depoimentos__controle:hover { background: var(--cor-destaque); color: #17120d; }
 
 /* ==================================================
-   8. GALERIA
+   9. GALERIA
 ================================================== */
 .galeria__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .galeria__item { min-height: 280px; margin: 0; overflow: hidden; transition: transform var(--transicao-padrao); }
@@ -153,7 +169,7 @@ img { display: block; max-width: 100%; }
 .galeria__item:hover { transform: translateY(-5px); }
 
 /* ==================================================
-   9. CONTATO E RODAPÉ
+   10. CONTATO E RODAPÉ
 ================================================== */
 .contato { background: #201b16; text-align: center; }
 .contato__conteudo > p:not(.texto-superior, .contato__aviso) { color: var(--cor-texto-suave); }
@@ -164,22 +180,27 @@ img { display: block; max-width: 100%; }
 .rodape p, .rodape__conteudo > a:last-child { color: var(--cor-texto-suave); font-size: .78rem; }
 
 /* ==================================================
-   10. ANIMAÇÕES DE SCROLL
+   11. ANIMAÇÕES DE SCROLL
 ================================================== */
 .animar-ao-rolar { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms ease; }
 .animar-ao-rolar.visivel { opacity: 1; transform: translateY(0); }
 @keyframes surgir { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ==================================================
-   11. RESPONSIVIDADE
+   12. RESPONSIVIDADE
 ================================================== */
 @media (max-width: 900px) {
-  .navegacao { gap: 16px; }
+  .menu__botao { display: flex; width: 42px; height: 42px; flex-direction: column; justify-content: center; gap: 6px; padding: 8px; border: 1px solid #ffffff40; background: transparent; cursor: pointer; }
+  .menu__botao span { width: 100%; height: 2px; background: var(--cor-texto); }
+  .navegacao { position: absolute; top: var(--altura-cabecalho); right: 24px; display: none; width: min(320px, calc(100vw - 48px)); flex-direction: column; align-items: stretch; gap: 0; padding: 12px 18px 22px; background: #141414; }
+  .navegacao.aberta { display: flex; }
+  .navegacao__link { padding: 13px 4px; border-bottom: 1px solid #ffffff16; }
   .cabecalho__agendamento { display: none; }
   .sobre__grade { gap: 36px; }
   .servicos__grade { grid-template-columns: 1fr 1fr; }
   .depoimentos__lista { grid-template-columns: 1fr; }
   .depoimento:not(:first-child) { display: none; }
+  .corte-card { flex-basis: calc((100% - 18px) / 2); }
 }
 @media (max-width: 700px) {
   :root { --altura-cabecalho: 70px; }
@@ -200,6 +221,12 @@ img { display: block; max-width: 100%; }
   .servicos__grade { grid-template-columns: 1fr; }
   .depoimentos__carrossel { grid-template-columns: 32px minmax(0, 1fr) 32px; gap: 8px; }
   .depoimento { min-height: 150px; padding: 16px; }
+  .cortes__cabecalho { align-items: flex-end; }
+  .cortes__cabecalho .cabecalho-secao { margin-bottom: 24px; }
+  .cortes__controles { margin-bottom: 24px; }
+  .cortes__controle { width: 34px; height: 34px; }
+  .cortes__trilho { gap: 12px; }
+  .corte-card { flex-basis: 82%; }
   .galeria__grade { grid-template-columns: 1fr 1fr; }
   .cartao-servico { min-height: auto; }
   .galeria__item, .galeria__item img { min-height: 220px; }

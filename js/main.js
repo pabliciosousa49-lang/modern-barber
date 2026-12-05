@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarMenuMobile();
   configurarAnoAtual();
   configurarCarrosselDepoimentos();
+  configurarCarrosselCortes();
   configurarAnimacoesDeRolagem();
 });
 
@@ -62,10 +63,29 @@ function configurarCarrosselDepoimentos() {
   });
 }
 
+/** Desloca o trilho de imagens pelos cartões visíveis. */
+function configurarCarrosselCortes() {
+  const trilho = document.querySelector("#trilho-cortes");
+  const controles = document.querySelectorAll(".cortes__controle");
+
+  if (!trilho || !controles.length) return;
+
+  controles.forEach((controle) => {
+    controle.addEventListener("click", () => {
+      const primeiroCartao = trilho.querySelector(".corte-card");
+      if (!primeiroCartao) return;
+
+      const distancia = primeiroCartao.getBoundingClientRect().width + 18;
+      const sentido = controle.dataset.direcao === "proximo" ? 1 : -1;
+      trilho.scrollBy({ left: distancia * sentido, behavior: "smooth" });
+    });
+  });
+}
+
 /** Revela elementos quando entram na área visível da tela. */
 function configurarAnimacoesDeRolagem() {
   const elementos = document.querySelectorAll(
-    ".sobre__texto, .sobre__imagem, .cabecalho-secao, .cartao-servico, .depoimento, .galeria__item, .contato__conteudo"
+    ".sobre__texto, .sobre__imagem, .cabecalho-secao, .cartao-servico, .corte-card, .depoimento, .galeria__item, .contato__conteudo"
   );
 
   if (!("IntersectionObserver" in window)) {
