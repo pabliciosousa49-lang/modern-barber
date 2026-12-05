@@ -16,8 +16,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--altura-cabecalho); scrollbar-width: none; -ms-overflow-style: none; }
-html::-webkit-scrollbar { display: none; width: 0; height: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--altura-cabecalho); }
 body {
   margin: 0;
   background: var(--cor-fundo);
@@ -78,13 +77,6 @@ img { display: block; max-width: 100%; }
 .navegacao__link { color: #e0ddd7; font-size: 1.05rem; font-weight: 700; transition: color var(--transicao-padrao); }
 .navegacao__link:hover { color: var(--cor-destaque); }
 .menu__botao { display: none; }
-.barber-pole { position: fixed; z-index: 25; top: 0; right: 0; bottom: 0; left: auto; width: 34px; height: 100vh; height: 100dvh; padding: 0 6px; cursor: pointer; touch-action: none; user-select: none; }
-.barber-pole:focus-visible { outline: 2px solid var(--cor-destaque-hover); outline-offset: 5px; }
-.barber-pole__trilho { position: relative; width: 100%; height: 100%; overflow: hidden; border: 1px solid #c69b6277; border-radius: 0; background: #0a0908; box-shadow: 0 0 12px #0009; }
-.barber-pole__faixas { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, #c69b62 0 9px, #191714 9px 18px, #dfb77f 18px 27px, #ffffff 27px 36px); background-size: 52px 52px; animation: barber-pole-girar 8s linear infinite; }
-.barber-pole__indicador { position: absolute; top: 0; left: 50%; width: 30px; height: 34px; transform: translateX(-50%); border: 2px solid #e0b36f; border-radius: 9px; background: linear-gradient(90deg, #17130e, #51402a 48%, #17130e); box-shadow: 0 2px 8px #000d, inset 0 0 0 2px #17120d; pointer-events: none; }
-.barber-pole__indicador::after { position: absolute; top: 50%; left: 5px; right: 5px; height: 2px; transform: translateY(-50%); background: #f5d39d; box-shadow: 0 0 5px #f5d39d; content: ""; }
-@keyframes barber-pole-girar { to { background-position: 0 52px; } }
 
 /* ==================================================
    4. HERO
@@ -224,8 +216,6 @@ img { display: block; max-width: 100%; }
    13. RESPONSIVIDADE
 ================================================== */
 @media (max-width: 900px) {
-  .barber-pole { right: 0; left: auto; width: 16px; padding: 0 3px; }
-  .barber-pole__indicador { width: 14px; height: 30px; }
   .menu__botao { display: flex; width: 42px; height: 42px; flex-direction: column; justify-content: center; gap: 6px; padding: 8px; border: 1px solid #ffffff40; background: transparent; cursor: pointer; }
   .menu__botao span { width: 100%; height: 2px; background: var(--cor-texto); }
   .navegacao { position: absolute; top: var(--altura-cabecalho); right: 24px; display: none; width: min(320px, calc(100vw - 48px)); flex-direction: column; align-items: stretch; gap: 0; padding: 12px 18px 22px; background: #141414; }
@@ -245,8 +235,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 700px) {
   :root { --altura-cabecalho: 70px; }
   .container { width: min(var(--largura-conteudo), calc(100% - 36px)); }
-  .barber-pole { right: 0; left: auto; width: 12px; padding: 0 2px; }
-  .barber-pole__indicador { width: 12px; height: 28px; }
   .secao { padding: 78px 0; }
   .menu__botao { display: flex; width: 42px; height: 42px; flex-direction: column; justify-content: center; gap: 6px; padding: 8px; border: 1px solid #ffffff40; background: transparent; cursor: pointer; }
   .menu__botao span { width: 100%; height: 2px; background: var(--cor-texto); }
@@ -283,5 +271,4 @@ img { display: block; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .barber-pole__faixas { animation: none; }
 }

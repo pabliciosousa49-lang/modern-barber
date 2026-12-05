@@ -5,7 +5,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   configurarMenuMobile();
   configurarAnoAtual();
-  configurarBarberPole();
   configurarCarrosselDepoimentos();
   configurarCarrosselCortes();
   configurarAnimacoesDeRolagem();
@@ -44,98 +43,6 @@ function configurarMenuMobile() {
 function configurarAnoAtual() {
   const elementoAno = document.querySelector("#ano-atual");
   if (elementoAno) elementoAno.textContent = new Date().getFullYear();
-}
-
-/** Sincroniza o barber pole com a rolagem e permite usá-lo para navegar. */
-function configurarBarberPole() {
-  const barra = document.querySelector("#barber-pole");
-  const trilho = document.querySelector("#trilho-barber-pole");
-  const indicador = document.querySelector("#indicador-barber-pole");
-
-  if (!barra || !trilho || !indicador) return;
-
-  let quadroPendente = false;
-  let arrastando = false;
-
-  function limiteDaPagina() {
-    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  }
-
-  function atualizarIndicador() {
-    quadroPendente = false;
-    const limite = limiteDaPagina();
-    const progresso = limite ? Math.min(window.scrollY / limite, 1) : 0;
-    const posicaoMaxima = Math.max(0, trilho.clientHeight - indicador.offsetHeight);
-
-    indicador.style.top = `${progresso * posicaoMaxima}px`;
-    barra.setAttribute("aria-valuenow", String(Math.round(progresso * 100)));
-    barra.setAttribute("aria-valuetext", `${Math.round(progresso * 100)}% da página`);
-  }
-
-  function agendarAtualizacao() {
-    if (quadroPendente) return;
-    quadroPendente = true;
-    window.requestAnimationFrame(atualizarIndicador);
-  }
-
-  function navegarAte(clientY, instantaneo = false) {
-    const retangulo = trilho.getBoundingClientRect();
-    const progresso = Math.max(0, Math.min((clientY - retangulo.top) / retangulo.height, 1));
-    const destino = progresso * limiteDaPagina();
-
-    if (instantaneo) {
-      document.documentElement.scrollTop = destino;
-      document.body.scrollTop = destino;
-    } else {
-      const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top: destino, behavior: reduzirMovimento ? "auto" : "smooth" });
-    }
-
-    atualizarIndicador();
-  }
-
-  barra.addEventListener("pointerdown", (evento) => {
-    evento.preventDefault();
-    arrastando = true;
-    barra.setPointerCapture(evento.pointerId);
-    navegarAte(evento.clientY, true);
-  });
-
-  barra.addEventListener("pointermove", (evento) => {
-    if (arrastando) navegarAte(evento.clientY, true);
-  });
-
-  barra.addEventListener("pointerup", () => { arrastando = false; });
-  barra.addEventListener("pointercancel", () => { arrastando = false; });
-
-  barra.addEventListener("keydown", (evento) => {
-    const passo = Math.max(window.innerHeight * 0.08, 80);
-    let destino;
-
-    switch (evento.key) {
-      case "ArrowUp": destino = window.scrollY - passo; break;
-      case "ArrowDown": destino = window.scrollY + passo; break;
-      case "PageUp": destino = window.scrollY - window.innerHeight * 0.75; break;
-      case "PageDown": destino = window.scrollY + window.innerHeight * 0.75; break;
-      case "Home": destino = 0; break;
-      case "End": destino = limiteDaPagina(); break;
-      default: return;
-    }
-
-    evento.preventDefault();
-    const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: destino, behavior: reduzirMovimento ? "auto" : "smooth" });
-  });
-
-  window.addEventListener("scroll", agendarAtualizacao, { passive: true });
-  window.addEventListener("resize", agendarAtualizacao);
-  window.addEventListener("load", agendarAtualizacao, { once: true });
-
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(agendarAtualizacao).observe(document.querySelector("#conteudo-principal"));
-  }
-
-  atualizarIndicador();
 }
 
 /** Permite percorrer os depoimentos com os controles laterais. */
