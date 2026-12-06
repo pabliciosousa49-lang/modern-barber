@@ -51,6 +51,10 @@ As imagens estão em `assets/images/` e o vídeo em `assets/videos/`. Ao trocar 
 
 Como o projeto não precisa de build, pode ser hospedado como site estático na **Vercel** ou no **GitHub Pages**. Para o GitHub Pages, selecione a branch `main` e a pasta raiz do repositório nas configurações de Pages.
 
+## Visualizar projeto
+
+Acesse a versão publicada: [**Pole Barber — visualizar site**](https://modern-barber-phi.vercel.app/).
+
 ## Estrutura de pastas
 
 ```text
