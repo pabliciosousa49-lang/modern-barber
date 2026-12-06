@@ -3,7 +3,7 @@
 Uma página para apresentar a barbearia, seus profissionais e serviços, destacar cortes feitos em clientes e facilitar o agendamento pelo WhatsApp. O projeto usa uma identidade visual escura com detalhes dourados e se adapta a computadores, tablets e celulares.
 
 <p align="center">
-  <img src="assets/images/banner.png" alt="Ferramentas profissionais de barbearia sobre uma bancada" width="900">
+  <img src="assets/images/preview-site.png" alt="Prévia da landing page Pole Barber no navegador" width="900">
 </p>
 
 ## Sobre o projeto
@@ -21,25 +21,6 @@ A landing page organiza as principais informações da barbearia em uma única p
 - **Galeria:** imagens do ambiente e dos atendimentos.
 - **Agendamento:** botões de contato pelo WhatsApp.
 - **Animações:** elementos aparecem durante a rolagem e respeitam a preferência do dispositivo por movimento reduzido.
-
-## Trabalhos recentes
-
-<p align="center">
-  <img src="assets/images/corte-cliente-01.png" alt="Corte masculino com topete e degradê baixo" width="180">
-  <img src="assets/images/corte-cliente-02.png" alt="Corte texturizado com franja e degradê" width="180">
-  <img src="assets/images/corte-cliente-03.png" alt="Corte cacheado com degradê e desenho lateral" width="180">
-</p>
-
-## Serviços
-
-| Serviço | Descrição | Valor apresentado |
-| --- | --- | ---: |
-| Corte de cabelo | Cortes clássicos e contemporâneos, personalizados para cada cliente. | R$ 50,00 |
-| Barba | Modelagem e acabamento. | R$ 30,00 |
-| Combo | Corte e barba em uma experiência completa. | R$ 73,00 |
-| Sobrancelha | Alinhamento e acabamento. | R$ 10,00 |
-
-Os valores são os cadastrados atualmente na página; confirme-os com a barbearia antes de divulgar.
 
 ## Tecnologias
 
