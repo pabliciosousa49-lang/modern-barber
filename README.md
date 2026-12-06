@@ -35,14 +35,7 @@ O site é estático: não exige instalação de dependências nem etapa de build
 
 ## Executar localmente
 
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/pabliciosousa49-lang/modern-barber.git
-   cd modern-barber
-   ```
-
-2. Abra `index.html` no navegador. Para desenvolvimento, você também pode iniciar um servidor local, por exemplo com a extensão **Live Server** no VS Code.
+Abra `index.html` no navegador. Para desenvolvimento, você também pode iniciar um servidor local, por exemplo com a extensão **Live Server** no VS Code.
 
 ## Personalização antes de divulgar
 
@@ -72,6 +65,8 @@ Como o projeto não precisa de build, pode ser hospedado como site estático na 
 └── index.html
 ```
 
-## Licença
+## Direitos autorais e uso
 
-Este repositório ainda não define uma licença. Adicione uma licença se quiser estabelecer formalmente como outras pessoas podem usar, modificar ou redistribuir o projeto.
+© 2026 José Pablicio Sousa Viana. Todos os direitos reservados sobre o código e os materiais originais deste projeto. Este repositório não concede uma licença de código aberto; copiar, modificar, redistribuir ou utilizar o projeto, no todo ou em parte, requer autorização prévia por escrito do titular dos direitos.
+
+Imagens, vídeos, marcas e outros materiais de terceiros permanecem sujeitos aos direitos de seus respectivos titulares e não são licenciados por este aviso.
