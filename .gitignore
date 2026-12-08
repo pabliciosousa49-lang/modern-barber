@@ -1,1 +1,12 @@
 PROMPT-CODEX.md
+
+# Módulo de agendamento (Fase 1 em diante) — nunca commitar segredos/dependências
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel
+*.tsbuildinfo
+dist/
+coverage/
+.viewport-check/

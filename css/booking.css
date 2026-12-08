@@ -1,0 +1,348 @@
+/* ==================================================
+   MÓDULO DE AGENDAMENTO — CSS ISOLADO (prefixo pb-booking__*)
+
+   Este arquivo NUNCA referencia nem sobrescreve as variáveis globais de
+   css/style.css (--cor-destaque, --cor-fundo, etc.). Todas as cores,
+   espaçamentos, bordas e sombras do modal vêm das variáveis abaixo, com
+   valores PROVISÓRIOS/NEUTROS — o parceiro do projeto define a identidade
+   visual definitiva só redefinindo estas variáveis, sem tocar em nenhuma
+   outra regra deste arquivo ou na lógica em js/booking/*.js.
+================================================== */
+:root {
+  --pb-booking-cor-fundo-modal: #ffffff;
+  --pb-booking-cor-texto: #1a1a1a;
+  --pb-booking-cor-texto-suave: #666666;
+  --pb-booking-cor-destaque: #2563eb;
+  --pb-booking-cor-destaque-hover: #1d4ed8;
+  --pb-booking-cor-borda: #e2e2e2;
+  --pb-booking-cor-fundo-backdrop: rgba(0, 0, 0, 0.55);
+  --pb-booking-cor-erro: #b42318;
+  --pb-booking-cor-fundo-erro: #fef3f2;
+  --pb-booking-cor-sucesso: #15803d;
+  --pb-booking-cor-fundo-selecionado: #eff4ff;
+  --pb-booking-raio: 12px;
+  --pb-booking-sombra: 0 24px 60px rgba(0, 0, 0, 0.25);
+  --pb-booking-fonte: inherit;
+  --pb-booking-transicao: 180ms ease;
+}
+
+.pb-booking {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pb-booking-fonte);
+}
+
+.pb-booking[hidden] {
+  display: none;
+}
+
+/* Os botões do rodapé reaproveitam .botao/.botao--contorno do style.css
+   existente, que define display:inline-flex — uma regra de autor sempre
+   vence a regra padrão [hidden]{display:none} do navegador (origem da
+   folha de estilo tem prioridade sobre especificidade na cascata), então
+   sem esta regra explícita o atributo "hidden" ficaria sem efeito visual
+   nesses botões especificamente. */
+.pb-booking [hidden] {
+  display: none !important;
+}
+
+/* O gatilho "Gerencie aqui" reaproveita .link-seta (mesmo visual do site),
+   mas é um <button>, não um <a> — remove a aparência padrão de botão do
+   navegador para não quebrar esse visual. */
+.pb-booking__link-gerenciar {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.pb-booking__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--pb-booking-cor-fundo-backdrop);
+}
+
+.pb-booking__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(680px, calc(100vh - 32px));
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--pb-booking-raio);
+  background: var(--pb-booking-cor-fundo-modal);
+  box-shadow: var(--pb-booking-sombra);
+  color: var(--pb-booking-cor-texto);
+}
+
+.pb-booking__cabecalho {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--pb-booking-cor-borda);
+}
+
+.pb-booking__titulo {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.pb-booking__fechar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pb-booking-cor-texto);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background var(--pb-booking-transicao);
+}
+.pb-booking__fechar:hover,
+.pb-booking__fechar:focus-visible {
+  background: var(--pb-booking-cor-borda);
+}
+
+.pb-booking__progresso {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 12px 20px 0;
+}
+.pb-booking__passo {
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pb-booking-cor-borda);
+  transition: background var(--pb-booking-transicao);
+}
+.pb-booking__passo.pb-booking__passo--ativo,
+.pb-booking__passo.pb-booking__passo--concluido {
+  background: var(--pb-booking-cor-destaque);
+}
+
+.pb-booking__corpo {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.pb-booking__rodape {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  border-top: 1px solid var(--pb-booking-cor-borda);
+}
+
+/* Botões reaproveitam .botao/.botao--destaque/.botao--contorno de
+   style.css (mesmo visual de CTA do site), só ajustando o necessário aqui
+   para não depender de --cor-destaque global. */
+.pb-booking .botao--destaque {
+  background: var(--pb-booking-cor-destaque);
+}
+.pb-booking .botao--destaque:hover {
+  background: var(--pb-booking-cor-destaque-hover);
+}
+.pb-booking .botao--contorno {
+  border-color: var(--pb-booking-cor-borda);
+  color: var(--pb-booking-cor-texto);
+}
+.pb-booking__rodape .botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pb-booking__secao-titulo {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pb-booking__lista {
+  display: grid;
+  gap: 10px;
+}
+
+.pb-booking__opcao {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--pb-booking-cor-borda);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--pb-booking-cor-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--pb-booking-transicao), background var(--pb-booking-transicao);
+}
+.pb-booking__opcao:hover,
+.pb-booking__opcao:focus-visible {
+  border-color: var(--pb-booking-cor-destaque);
+}
+.pb-booking__opcao[aria-pressed='true'] {
+  border-color: var(--pb-booking-cor-destaque);
+  background: var(--pb-booking-cor-fundo-selecionado);
+}
+.pb-booking__opcao-nome {
+  font-weight: 600;
+}
+.pb-booking__opcao-detalhe {
+  color: var(--pb-booking-cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.pb-booking__grade-horarios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pb-booking__horario {
+  padding: 10px 6px;
+  border: 1px solid var(--pb-booking-cor-borda);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--pb-booking-cor-texto);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color var(--pb-booking-transicao), background var(--pb-booking-transicao);
+}
+.pb-booking__horario:hover,
+.pb-booking__horario:focus-visible {
+  border-color: var(--pb-booking-cor-destaque);
+}
+.pb-booking__horario[aria-pressed='true'] {
+  border-color: var(--pb-booking-cor-destaque);
+  background: var(--pb-booking-cor-fundo-selecionado);
+}
+
+.pb-booking__campo {
+  display: block;
+  margin-bottom: 16px;
+}
+.pb-booking__rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pb-booking__input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--pb-booking-cor-borda);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+}
+.pb-booking__input:focus-visible {
+  outline: 2px solid var(--pb-booking-cor-destaque);
+  outline-offset: 1px;
+}
+.pb-booking__erro-campo {
+  display: block;
+  margin-top: 6px;
+  color: var(--pb-booking-cor-erro);
+  font-size: 0.8rem;
+}
+
+.pb-booking__alerta-erro {
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--pb-booking-cor-erro);
+  border-radius: 8px;
+  background: var(--pb-booking-cor-fundo-erro);
+  color: var(--pb-booking-cor-erro);
+  font-size: 0.88rem;
+}
+
+.pb-booking__resumo {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+}
+.pb-booking__resumo dt {
+  color: var(--pb-booking-cor-texto-suave);
+  font-size: 0.78rem;
+}
+.pb-booking__resumo dd {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.pb-booking__confirmacao {
+  text-align: center;
+}
+.pb-booking__confirmacao-icone {
+  color: var(--pb-booking-cor-sucesso);
+  font-size: 2.2rem;
+}
+.pb-booking__referencia {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--pb-booking-cor-fundo-selecionado);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pb-booking__texto-ajuda {
+  margin: 0 0 16px;
+  color: var(--pb-booking-cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.pb-booking__acoes-gerenciar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.pb-booking__acoes-gerenciar .botao {
+  flex: 1 1 auto;
+}
+
+.pb-booking__vazio,
+.pb-booking__carregando {
+  padding: 24px 0;
+  color: var(--pb-booking-cor-texto-suave);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .pb-booking {
+    align-items: flex-end;
+  }
+  .pb-booking__dialog {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: var(--pb-booking-raio) var(--pb-booking-raio) 0 0;
+  }
+  .pb-booking__grade-horarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-booking * {
+    transition-duration: 0.01ms !important;
+  }
+}

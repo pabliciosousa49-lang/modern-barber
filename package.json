@@ -1,0 +1,30 @@
+{
+  "name": "modern-barber-booking",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Módulo de agendamento online (API + banco) integrado ao site estático Pole Barber.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "db:stop": "supabase stop",
+    "dev": "npm run build && node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2",
+    "luxon": "^3.7.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^20",
+    "@vercel/node": "^3",
+    "jsdom": "^25.0.1",
+    "typescript": "^5",
+    "vitest": "^2"
+  }
+}

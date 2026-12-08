@@ -7,7 +7,9 @@
   <title>Barbearia | Estilo e Auto Estima</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/booking/modal.js"></script>
 </head>
 <body>
   <header class="cabecalho" id="inicio">
@@ -30,13 +32,13 @@
         <a class="navegacao__link" href="#contato">Contato</a>
       </nav>
 
-      <a class="botao botao--destaque cabecalho__agendamento" href="#contato">
+      <button type="button" class="botao botao--destaque cabecalho__agendamento" data-pb-abrir-agendamento>
         <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l5-1.3A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
           <path d="M8.6 7.4c-.2.2-.7.7-.7 1.7s.7 2.2.9 2.5c.2.3 1.5 2.4 3.7 3.3 1.8.8 2.2.6 2.6.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3Z" fill="currentColor"/>
         </svg>
         Agende seu horário
-      </a>
+      </button>
     </div>
   </header>
 
@@ -49,13 +51,13 @@
           <h1 class="hero__titulo">Seu estilo começa<br>na <span>barbearia.</span></h1>
           <p class="hero__descricao">Uma experiência de cuidado, precisão e personalidade em cada detalhe.</p>
           <div class="hero__acoes">
-            <a class="botao botao--destaque" href="#contato">
+            <button type="button" class="botao botao--destaque" data-pb-abrir-agendamento>
               <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l5-1.3A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
                 <path d="M8.6 7.4c-.2.2-.7.7-.7 1.7s.7 2.2.9 2.5c.2.3 1.5 2.4 3.7 3.3 1.8.8 2.2.6 2.6.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3Z" fill="currentColor"/>
               </svg>
               Agende seu horário
-            </a>
+            </button>
             <a class="botao botao--contorno" href="#servicos">Conheça os serviços</a>
           </div>
         </div>
@@ -250,13 +252,16 @@
         <p class="texto-superior">VAMOS CONVERSAR?</p>
         <h2 class="titulo-secao">Seu próximo visual<br>começa <span>aqui.</span></h2>
         <p>Entre em contato e agende seu horário.</p>
-        <a class="botao botao--destaque" id="link-agendamento" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
+        <button type="button" class="botao botao--destaque" id="link-agendamento" data-pb-abrir-agendamento>
           <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l5-1.3A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
             <path d="M8.6 7.4c-.2.2-.7.7-.7 1.7s.7 2.2.9 2.5c.2.3 1.5 2.4 3.7 3.3 1.8.8 2.2.6 2.6.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3Z" fill="currentColor"/>
           </svg>
           Agende seu horário
-        </a>
+        </button>
+        <a class="link-seta" id="link-whatsapp-contato" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Prefere falar pelo WhatsApp? <span>↗</span></a>
+        <br>
+        <button type="button" class="link-seta pb-booking__link-gerenciar" data-pb-gerenciar-reserva>Já tem uma reserva? Gerencie aqui <span>↗</span></button>
       </div>
     </section>
   </main>
@@ -268,5 +273,28 @@
       <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </footer>
+
+  <div class="pb-booking" id="pb-booking" hidden aria-hidden="true">
+    <div class="pb-booking__backdrop" data-pb-fechar></div>
+    <div class="pb-booking__dialog" role="dialog" aria-modal="true" aria-labelledby="pb-booking-titulo">
+      <header class="pb-booking__cabecalho">
+        <h2 class="pb-booking__titulo" id="pb-booking-titulo">Agendar horário</h2>
+        <button type="button" class="pb-booking__fechar" data-pb-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="pb-booking__progresso" aria-hidden="true">
+        <span class="pb-booking__passo"></span>
+        <span class="pb-booking__passo"></span>
+        <span class="pb-booking__passo"></span>
+        <span class="pb-booking__passo"></span>
+        <span class="pb-booking__passo"></span>
+        <span class="pb-booking__passo"></span>
+      </div>
+      <div class="pb-booking__corpo" id="pb-booking-corpo"></div>
+      <footer class="pb-booking__rodape">
+        <button type="button" class="botao botao--contorno pb-booking__voltar" id="pb-booking-voltar">Voltar</button>
+        <button type="button" class="botao botao--destaque pb-booking__avancar" id="pb-booking-avancar">Avançar</button>
+      </footer>
+    </div>
+  </div>
 </body>
 </html>
