@@ -29,6 +29,8 @@ body.menu-aberto { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 img { display: block; max-width: 100%; }
+.abertura-marca { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: #101010; pointer-events: none; animation: revelar-pagina 2.15s ease forwards; }
+.abertura-marca__logo { width: min(480px, 90vw); height: auto; filter: drop-shadow(0 0 26px #c69b6250); animation: entrada-marca 1.9s cubic-bezier(.2,.75,.25,1) both; }
 .container { width: min(var(--largura-conteudo), calc(100% - 48px)); margin-inline: auto; }
 .secao { padding: 110px 0; }
 .texto-superior { color: var(--cor-destaque); font-size: .75rem; font-weight: 700; letter-spacing: .2em; }
@@ -290,6 +292,13 @@ img { display: block; max-width: 100%; }
 .galeria__grade > :nth-child(5) { transition-delay: 200ms; }
 .galeria__grade > :nth-child(6) { transition-delay: 300ms; }
 @keyframes surgir { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes entrada-marca {
+  0% { opacity: 0; transform: translateY(22px) scale(.76) rotate(-12deg); filter: blur(8px) drop-shadow(0 0 0 #c69b6200); }
+  34% { opacity: 1; transform: translateY(0) scale(1.035) rotate(3deg); filter: blur(0) drop-shadow(0 0 28px #c69b6250); }
+  52%, 78% { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: blur(0) drop-shadow(0 0 26px #c69b6250); }
+  100% { opacity: 0; transform: translateY(-14px) scale(1.06) rotate(0); filter: blur(2px) drop-shadow(0 0 34px #c69b6200); }
+}
+@keyframes revelar-pagina { 0%, 78% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 
 /* ==================================================
    13. RESPONSIVIDADE
@@ -398,5 +407,7 @@ img { display: block; max-width: 100%; }
   .agendamento__enviar { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .abertura-marca { display: none; animation: none; }
+  .abertura-marca__logo { animation: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
