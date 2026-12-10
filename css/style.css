@@ -229,30 +229,30 @@ img { display: block; max-width: 100%; }
 .agendamento__painel { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .8fr); min-height: 620px; }
 .agendamento__fechar { position: absolute; z-index: 2; top: 12px; right: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #ffffff36; border-radius: 50%; background: #11100ed9; color: #ffffff; font-size: 1.6rem; cursor: pointer; transition: border-color var(--transicao-padrao), color var(--transicao-padrao), transform var(--transicao-padrao); }
 .agendamento__fechar:hover { transform: rotate(90deg); border-color: var(--cor-destaque); color: var(--cor-destaque-hover); }
-.agendamento__form-area { padding: 34px clamp(22px, 4vw, 44px) 32px; }
-.agendamento__cabecalho .texto-superior { margin: 0; }
-.agendamento__cabecalho h2 { margin: 8px 48px 0 0; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; }
-.agendamento__cabecalho h2 span { color: var(--cor-destaque); }
-.agendamento__cabecalho > p:last-child { margin: 6px 0 24px; color: var(--cor-texto-suave); }
+.agendamento__form-area { padding: 34px clamp(22px, 4vw, 44px) 32px; border-radius: 15px 0 0 15px; background: #ffffff; color: #17120d; }
+.agendamento__cabecalho .texto-superior { margin: 0; color: #80531c; }
+.agendamento__cabecalho h2 { margin: 8px 48px 0 0; color: #17120d; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; }
+.agendamento__cabecalho h2 span { color: #80531c; }
+.agendamento__cabecalho > p:last-child { margin: 6px 0 24px; color: #51483c; }
 .agendamento__form { display: grid; gap: 18px; }
 .agendamento__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.campo-agendamento { display: grid; min-width: 0; gap: 6px; color: #f1ede7; font-size: .82rem; font-weight: 700; }
-.campo-agendamento b, .agendamento__servicos legend b { color: var(--cor-destaque-hover); }
-.campo-agendamento > span small { color: var(--cor-texto-suave); font-size: .75rem; font-weight: 400; }
-.campo-agendamento input, .campo-agendamento select, .campo-agendamento textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #ffffff38; border-radius: 8px; outline: none; background: #191816; color: #ffffff; font: inherit; font-weight: 400; color-scheme: dark; transition: border-color var(--transicao-padrao), box-shadow var(--transicao-padrao); }
+.campo-agendamento { display: grid; min-width: 0; gap: 6px; color: #29231d; font-size: .82rem; font-weight: 700; }
+.campo-agendamento b, .agendamento__servicos legend b { color: #80531c; }
+.campo-agendamento > span small { color: #6b6258; font-size: .75rem; font-weight: 400; }
+.campo-agendamento input, .campo-agendamento select, .campo-agendamento textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d7cbbc; border-radius: 8px; outline: none; background: #ffffff; color: #17120d; font: inherit; font-weight: 400; color-scheme: light; transition: border-color var(--transicao-padrao), box-shadow var(--transicao-padrao); }
 .campo-agendamento textarea { min-height: 68px; resize: vertical; }
-.campo-agendamento input::placeholder, .campo-agendamento textarea::placeholder { color: #aaa49b; }
+.campo-agendamento input::placeholder, .campo-agendamento textarea::placeholder { color: #756d62; }
 .campo-agendamento input:focus, .campo-agendamento select:focus, .campo-agendamento textarea:focus { border-color: var(--cor-destaque); box-shadow: 0 0 0 3px #c69b6226; }
 .agendamento__servicos { min-width: 0; margin: 0; padding: 0; border: 0; }
-.agendamento__servicos legend { margin-bottom: 9px; color: #f1ede7; font-size: .82rem; font-weight: 700; }
+.agendamento__servicos legend { margin-bottom: 9px; color: #29231d; font-size: .82rem; font-weight: 700; }
 .agendamento__opcoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
-.opcao-servico { position: relative; display: flex; min-width: 0; min-height: 104px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 10px 5px; border: 1px solid #ffffff2c; border-radius: 9px; background: #151412; text-align: center; cursor: pointer; transition: border-color var(--transicao-padrao), background var(--transicao-padrao), transform var(--transicao-padrao); }
-.opcao-servico:has(input:checked) { border-color: var(--cor-destaque); background: linear-gradient(145deg, #2b2318, #151412); box-shadow: inset 0 0 0 1px #c69b6240; }
+.opcao-servico { position: relative; display: flex; min-width: 0; min-height: 104px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 5px; border: 1px solid #ded4c6; border-radius: 9px; background: #faf8f4; color: #29231d; text-align: center; cursor: pointer; transition: border-color var(--transicao-padrao), background var(--transicao-padrao), transform var(--transicao-padrao); }
+.opcao-servico:has(input:checked) { border-color: #9c6c2a; background: #f4eadb; box-shadow: inset 0 0 0 1px #c69b6240; }
 .opcao-servico:focus-within { outline: 2px solid var(--cor-destaque-hover); outline-offset: 2px; }
-.opcao-servico input { position: absolute; top: 8px; right: 8px; width: 15px; height: 15px; margin: 0; accent-color: var(--cor-destaque); }
-.opcao-servico__icone { color: var(--cor-destaque); font-size: 1.4rem; line-height: 1.2; }
+.opcao-servico input { position: absolute; top: 8px; right: 8px; width: 15px; height: 15px; margin: 0; accent-color: #9c6c2a; color-scheme: light; }
+.opcao-servico__imagem { width: 38px; height: 38px; margin-bottom: 2px; border-radius: 6px; object-fit: cover; box-shadow: 0 2px 8px #25180e20; }
 .opcao-servico strong { font-size: .68rem; line-height: 1.25; }
-.opcao-servico small { color: var(--cor-destaque-hover); font-size: .72rem; font-weight: 700; }
+.opcao-servico small { color: #80531c; font-size: .72rem; font-weight: 700; }
 .agendamento__resumo { display: flex; flex-direction: column; padding: 18px 24px 24px; border-left: 1px solid #c69b6236; background: linear-gradient(155deg, #191714, #100f0d); }
 .agendamento__marca { display: grid; min-height: 225px; place-items: center; overflow: hidden; border-bottom: 1px solid #ffffff18; }
 .agendamento__marca img { display: block; width: min(100%, 330px); height: 220px; object-fit: cover; object-position: center; }
@@ -363,7 +363,7 @@ img { display: block; max-width: 100%; }
   .rodape__conteudo { align-items: flex-start; flex-direction: column; gap: 10px; }
   .modal-agendamento { width: calc(100% - 18px); max-height: calc(100dvh - 18px); border-radius: 12px; }
   .agendamento__painel { grid-template-columns: 1fr; min-height: 0; }
-  .agendamento__form-area { padding: 28px 20px 24px; }
+  .agendamento__form-area { padding: 28px 20px 24px; border-radius: 11px 11px 0 0; }
   .agendamento__cabecalho h2 { font-size: clamp(1.75rem, 7vw, 2.25rem); }
   .agendamento__resumo { padding: 12px 20px 20px; border-top: 1px solid #c69b6236; border-left: 0; }
   .agendamento__marca { min-height: 128px; }
