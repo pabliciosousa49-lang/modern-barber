@@ -74,7 +74,7 @@ img { display: block; max-width: 100%; }
 .cabecalho__conteudo { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 20px; }
 .marca { font-size: 1.25rem; font-weight: 900; letter-spacing: .12em; }
 .marca span { color: var(--cor-destaque); }
-.marca__logo { display: block; width: 180px; height: 80px; object-fit: cover; object-position: center; }
+.marca__logo { display: block; width: clamp(190px, 20vw, 238px); height: 76px; object-fit: contain; object-position: left center; }
 .navegacao { display: flex; align-items: center; gap: 20px; }
 .navegacao__link { color: #e0ddd7; font-size: 1.05rem; font-weight: 700; transition: color var(--transicao-padrao); }
 .navegacao__link:hover { color: var(--cor-destaque); }
@@ -318,7 +318,7 @@ img { display: block; max-width: 100%; }
   .titulo-secao { font-size: clamp(1.9rem, 8vw, 2.5rem); }
   .cabecalho__conteudo { gap: 12px; }
   .marca { font-size: 1.05rem; letter-spacing: .08em; }
-  .marca__logo { width: 150px; height: 66px; }
+  .marca__logo { width: min(215px, 42vw); height: 68px; }
   .menu__botao { display: flex; width: 42px; height: 42px; flex-direction: column; justify-content: center; gap: 6px; padding: 8px; border: 1px solid #ffffff40; background: transparent; cursor: pointer; }
   .menu__botao span { width: 100%; height: 2px; background: var(--cor-texto); }
   .navegacao { position: absolute; top: var(--altura-cabecalho); right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 18px 22px; background: #141414; }
@@ -375,7 +375,7 @@ img { display: block; max-width: 100%; }
   .secao { padding: 58px 0; }
   .cabecalho__conteudo { gap: 8px; }
   .marca { font-size: .98rem; }
-  .marca__logo { width: 138px; height: 62px; }
+  .marca__logo { width: min(194px, 54vw); height: 62px; }
   .menu__botao { width: 40px; height: 40px; }
   .hero__titulo { font-size: clamp(2.45rem, 11.5vw, 3.3rem); }
   .hero__destaque { width: min(60vw, 220px); }
