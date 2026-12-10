@@ -74,6 +74,7 @@ img { display: block; max-width: 100%; }
 .cabecalho__conteudo { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 20px; }
 .marca { font-size: 1.25rem; font-weight: 900; letter-spacing: .12em; }
 .marca span { color: var(--cor-destaque); }
+.marca__logo { display: block; width: 180px; height: 80px; object-fit: cover; object-position: center; }
 .navegacao { display: flex; align-items: center; gap: 20px; }
 .navegacao__link { color: #e0ddd7; font-size: 1.05rem; font-weight: 700; transition: color var(--transicao-padrao); }
 .navegacao__link:hover { color: var(--cor-destaque); }
@@ -221,7 +222,53 @@ img { display: block; max-width: 100%; }
 .rodape p, .rodape__conteudo > a:last-child { color: var(--cor-texto-suave); font-size: .78rem; }
 
 /* ==================================================
-   12. ANIMAÇÕES DE SCROLL
+   12. FORMULÁRIO DE AGENDAMENTO
+================================================== */
+.modal-agendamento { width: min(1040px, calc(100% - 32px)); max-width: none; max-height: min(900px, calc(100dvh - 32px)); padding: 0; overflow: auto; border: 1px solid #8a683b; border-radius: 16px; background: #11100e; color: #ffffff; box-shadow: 0 28px 100px #000c; }
+.modal-agendamento::backdrop { background: #000b; backdrop-filter: blur(5px); }
+.agendamento__painel { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .8fr); min-height: 620px; }
+.agendamento__fechar { position: absolute; z-index: 2; top: 12px; right: 14px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #ffffff36; border-radius: 50%; background: #11100ed9; color: #ffffff; font-size: 1.6rem; cursor: pointer; transition: border-color var(--transicao-padrao), color var(--transicao-padrao), transform var(--transicao-padrao); }
+.agendamento__fechar:hover { transform: rotate(90deg); border-color: var(--cor-destaque); color: var(--cor-destaque-hover); }
+.agendamento__form-area { padding: 34px clamp(22px, 4vw, 44px) 32px; }
+.agendamento__cabecalho .texto-superior { margin: 0; }
+.agendamento__cabecalho h2 { margin: 8px 48px 0 0; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; }
+.agendamento__cabecalho h2 span { color: var(--cor-destaque); }
+.agendamento__cabecalho > p:last-child { margin: 6px 0 24px; color: var(--cor-texto-suave); }
+.agendamento__form { display: grid; gap: 18px; }
+.agendamento__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.campo-agendamento { display: grid; min-width: 0; gap: 6px; color: #f1ede7; font-size: .82rem; font-weight: 700; }
+.campo-agendamento b, .agendamento__servicos legend b { color: var(--cor-destaque-hover); }
+.campo-agendamento > span small { color: var(--cor-texto-suave); font-size: .75rem; font-weight: 400; }
+.campo-agendamento input, .campo-agendamento select, .campo-agendamento textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #ffffff38; border-radius: 8px; outline: none; background: #191816; color: #ffffff; font: inherit; font-weight: 400; color-scheme: dark; transition: border-color var(--transicao-padrao), box-shadow var(--transicao-padrao); }
+.campo-agendamento textarea { min-height: 68px; resize: vertical; }
+.campo-agendamento input::placeholder, .campo-agendamento textarea::placeholder { color: #aaa49b; }
+.campo-agendamento input:focus, .campo-agendamento select:focus, .campo-agendamento textarea:focus { border-color: var(--cor-destaque); box-shadow: 0 0 0 3px #c69b6226; }
+.agendamento__servicos { min-width: 0; margin: 0; padding: 0; border: 0; }
+.agendamento__servicos legend { margin-bottom: 9px; color: #f1ede7; font-size: .82rem; font-weight: 700; }
+.agendamento__opcoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.opcao-servico { position: relative; display: flex; min-width: 0; min-height: 104px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 10px 5px; border: 1px solid #ffffff2c; border-radius: 9px; background: #151412; text-align: center; cursor: pointer; transition: border-color var(--transicao-padrao), background var(--transicao-padrao), transform var(--transicao-padrao); }
+.opcao-servico:has(input:checked) { border-color: var(--cor-destaque); background: linear-gradient(145deg, #2b2318, #151412); box-shadow: inset 0 0 0 1px #c69b6240; }
+.opcao-servico:focus-within { outline: 2px solid var(--cor-destaque-hover); outline-offset: 2px; }
+.opcao-servico input { position: absolute; top: 8px; right: 8px; width: 15px; height: 15px; margin: 0; accent-color: var(--cor-destaque); }
+.opcao-servico__icone { color: var(--cor-destaque); font-size: 1.4rem; line-height: 1.2; }
+.opcao-servico strong { font-size: .68rem; line-height: 1.25; }
+.opcao-servico small { color: var(--cor-destaque-hover); font-size: .72rem; font-weight: 700; }
+.agendamento__resumo { display: flex; flex-direction: column; padding: 18px 24px 24px; border-left: 1px solid #c69b6236; background: linear-gradient(155deg, #191714, #100f0d); }
+.agendamento__marca { display: grid; min-height: 225px; place-items: center; overflow: hidden; border-bottom: 1px solid #ffffff18; }
+.agendamento__marca img { display: block; width: min(100%, 330px); height: 220px; object-fit: cover; object-position: center; }
+.agendamento__resumo-titulo { display: flex; align-items: center; gap: 12px; margin: 16px 0 8px; }
+.agendamento__resumo-titulo > span { color: var(--cor-destaque); font-size: 1.8rem; }
+.agendamento__resumo-titulo h3 { margin: 0; font-size: 1.05rem; }
+.agendamento__lista-resumo { margin: 0 0 20px; }
+.agendamento__lista-resumo > div { display: flex; min-height: 39px; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #ffffff18; font-size: .78rem; }
+.agendamento__lista-resumo dt { color: #e7e2da; }
+.agendamento__lista-resumo dd { max-width: 65%; margin: 0; overflow-wrap: anywhere; color: #d0c9bf; text-align: right; }
+.agendamento__enviar { width: 100%; min-height: 52px; padding-inline: 14px; font-size: .76rem; }
+.agendamento__aviso { min-height: 2.4em; margin: 10px 0 0; color: var(--cor-texto-suave); font-size: .72rem; text-align: center; }
+.agendamento__aviso.erro { color: #ffd2c8; }
+
+/* ==================================================
+   13. ANIMAÇÕES DE SCROLL
 ================================================== */
 .animar-ao-rolar { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms ease, border-color var(--transicao-padrao), box-shadow var(--transicao-padrao); }
 .animar-ao-rolar.visivel { opacity: 1; transform: translateY(0); }
@@ -271,6 +318,7 @@ img { display: block; max-width: 100%; }
   .titulo-secao { font-size: clamp(1.9rem, 8vw, 2.5rem); }
   .cabecalho__conteudo { gap: 12px; }
   .marca { font-size: 1.05rem; letter-spacing: .08em; }
+  .marca__logo { width: 150px; height: 66px; }
   .menu__botao { display: flex; width: 42px; height: 42px; flex-direction: column; justify-content: center; gap: 6px; padding: 8px; border: 1px solid #ffffff40; background: transparent; cursor: pointer; }
   .menu__botao span { width: 100%; height: 2px; background: var(--cor-texto); }
   .navegacao { position: absolute; top: var(--altura-cabecalho); right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 18px 22px; background: #141414; }
@@ -313,12 +361,21 @@ img { display: block; max-width: 100%; }
   .cartao-servico { min-height: auto; }
   .galeria__item, .galeria__item img { min-height: 220px; }
   .rodape__conteudo { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .modal-agendamento { width: calc(100% - 18px); max-height: calc(100dvh - 18px); border-radius: 12px; }
+  .agendamento__painel { grid-template-columns: 1fr; min-height: 0; }
+  .agendamento__form-area { padding: 28px 20px 24px; }
+  .agendamento__cabecalho h2 { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+  .agendamento__resumo { padding: 12px 20px 20px; border-top: 1px solid #c69b6236; border-left: 0; }
+  .agendamento__marca { min-height: 128px; }
+  .agendamento__marca img { width: min(100%, 210px); height: 140px; }
+  .agendamento__resumo-titulo { margin-top: 12px; }
 }
 @media (max-width: 480px) {
   .container { width: min(var(--largura-conteudo), calc(100% - 28px)); }
   .secao { padding: 58px 0; }
   .cabecalho__conteudo { gap: 8px; }
   .marca { font-size: .98rem; }
+  .marca__logo { width: 138px; height: 62px; }
   .menu__botao { width: 40px; height: 40px; }
   .hero__titulo { font-size: clamp(2.45rem, 11.5vw, 3.3rem); }
   .hero__destaque { width: min(60vw, 220px); }
@@ -331,6 +388,14 @@ img { display: block; max-width: 100%; }
   .galeria__item, .galeria__item img { min-height: 240px; }
   .contato .botao { width: min(100%, 320px); }
   .rodape { padding: 24px 0; }
+  .agendamento__form-area { padding: 26px 16px 20px; }
+  .agendamento__cabecalho > p:last-child { margin-bottom: 20px; font-size: .88rem; }
+  .agendamento__form { gap: 15px; }
+  .agendamento__campos { grid-template-columns: 1fr; gap: 12px; }
+  .agendamento__opcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opcao-servico { min-height: 88px; }
+  .agendamento__resumo { padding-inline: 16px; }
+  .agendamento__enviar { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -12,7 +12,9 @@
 <body>
   <header class="cabecalho" id="inicio">
     <div class="container cabecalho__conteudo">
-      <a class="marca" href="#inicio" aria-label="Voltar ao início">POLE BARBER</a>
+      <a class="marca" href="#inicio" aria-label="Pole Barber — voltar ao início">
+        <img class="marca__logo" src="assets/images/logo-pole-barber.png" alt="Pole Barber — Cuidado, Estilo e Personalidade">
+      </a>
 
       <button class="menu__botao" id="botao-menu" type="button"
         aria-label="Abrir menu" aria-expanded="false" aria-controls="navegacao-principal">
@@ -30,7 +32,7 @@
         <a class="navegacao__link" href="#contato">Contato</a>
       </nav>
 
-      <a class="botao botao--destaque cabecalho__agendamento" href="#contato">
+      <a class="botao botao--destaque cabecalho__agendamento" href="#modal-agendamento" data-abrir-agendamento>
         <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l5-1.3A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
           <path d="M8.6 7.4c-.2.2-.7.7-.7 1.7s.7 2.2.9 2.5c.2.3 1.5 2.4 3.7 3.3 1.8.8 2.2.6 2.6.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3Z" fill="currentColor"/>
@@ -49,7 +51,7 @@
           <h1 class="hero__titulo">Seu estilo começa<br>na <span>barbearia.</span></h1>
           <p class="hero__descricao">Uma experiência de cuidado, precisão e personalidade em cada detalhe.</p>
           <div class="hero__acoes">
-            <a class="botao botao--destaque" href="#contato">
+            <a class="botao botao--destaque" href="#modal-agendamento" data-abrir-agendamento>
               <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l5-1.3A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
                 <path d="M8.6 7.4c-.2.2-.7.7-.7 1.7s.7 2.2.9 2.5c.2.3 1.5 2.4 3.7 3.3 1.8.8 2.2.6 2.6.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3Z" fill="currentColor"/>
@@ -250,7 +252,7 @@
         <p class="texto-superior">VAMOS CONVERSAR?</p>
         <h2 class="titulo-secao">Seu próximo visual<br>começa <span>aqui.</span></h2>
         <p>Entre em contato e agende seu horário.</p>
-        <a class="botao botao--destaque" id="link-agendamento" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
+        <a class="botao botao--destaque" id="link-agendamento" href="#modal-agendamento" data-abrir-agendamento>
           <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l5-1.3A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
             <path d="M8.6 7.4c-.2.2-.7.7-.7 1.7s.7 2.2.9 2.5c.2.3 1.5 2.4 3.7 3.3 1.8.8 2.2.6 2.6.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3Z" fill="currentColor"/>
@@ -260,6 +262,112 @@
       </div>
     </section>
   </main>
+
+  <dialog class="modal-agendamento" id="modal-agendamento" aria-labelledby="titulo-agendamento" data-whatsapp="5500000000000">
+    <div class="agendamento__painel">
+      <button class="agendamento__fechar" type="button" aria-label="Fechar formulário de agendamento">×</button>
+      <section class="agendamento__form-area">
+        <header class="agendamento__cabecalho">
+          <p class="texto-superior">RESERVE SEU HORÁRIO</p>
+          <h2 id="titulo-agendamento">Agende seu <span>horário</span></h2>
+          <p>Preencha os dados para solicitar seu atendimento.</p>
+        </header>
+
+        <form class="agendamento__form" id="form-agendamento">
+          <div class="agendamento__campos">
+            <label class="campo-agendamento">
+              <span>Nome completo <b>*</b></span>
+              <input name="nome" type="text" autocomplete="name" placeholder="Ex.: João Silva" required>
+            </label>
+            <label class="campo-agendamento">
+              <span>Seu WhatsApp <b>*</b></span>
+              <input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" pattern="[0-9+() .-]{10,20}" required>
+            </label>
+          </div>
+
+          <fieldset class="agendamento__servicos">
+            <legend>Serviço desejado <b>*</b></legend>
+            <div class="agendamento__opcoes">
+              <label class="opcao-servico">
+                <input type="radio" name="servico" value="Corte de cabelo" data-preco="50" required>
+                <span class="opcao-servico__icone" aria-hidden="true">✂</span>
+                <strong>Corte de cabelo</strong>
+                <small>R$ 50,00</small>
+              </label>
+              <label class="opcao-servico">
+                <input type="radio" name="servico" value="Barba" data-preco="30" required>
+                <span class="opcao-servico__icone" aria-hidden="true">▱</span>
+                <strong>Barba</strong>
+                <small>R$ 30,00</small>
+              </label>
+              <label class="opcao-servico">
+                <input type="radio" name="servico" value="Combo" data-preco="73" required>
+                <span class="opcao-servico__icone" aria-hidden="true">◇</span>
+                <strong>Combo</strong>
+                <small>R$ 73,00</small>
+              </label>
+              <label class="opcao-servico">
+                <input type="radio" name="servico" value="Sobrancelha" data-preco="10" required>
+                <span class="opcao-servico__icone" aria-hidden="true">⌁</span>
+                <strong>Sobrancelha</strong>
+                <small>R$ 10,00</small>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="agendamento__campos agendamento__campos--agenda">
+            <label class="campo-agendamento">
+              <span>Profissional de preferência</span>
+              <select name="profissional">
+                <option value="Sem preferência">Sem preferência</option>
+                <option value="Especialista em cortes e degradês">Especialista em cortes e degradês</option>
+                <option value="Especialista em barba e acabamento">Especialista em barba e acabamento</option>
+                <option value="Atendimento personalizado">Atendimento personalizado</option>
+              </select>
+            </label>
+            <label class="campo-agendamento">
+              <span>Data desejada <b>*</b></span>
+              <input name="data" type="date" required>
+            </label>
+            <label class="campo-agendamento">
+              <span>Horário desejado <b>*</b></span>
+              <input name="horario" type="time" step="900" required>
+            </label>
+          </div>
+
+          <label class="campo-agendamento campo-agendamento--observacao">
+            <span>Observações <small>(opcional)</small></span>
+            <textarea name="observacoes" rows="2" placeholder="Ex.: corte degradê, manter o comprimento..."></textarea>
+          </label>
+        </form>
+      </section>
+
+      <aside class="agendamento__resumo" aria-label="Resumo da solicitação">
+        <div class="agendamento__marca">
+          <img src="assets/images/logo-pole-barber.png" alt="Pole Barber — Cuidado, Estilo e Personalidade">
+        </div>
+        <div class="agendamento__resumo-titulo">
+          <span aria-hidden="true">▦</span>
+          <h3>Resumo da solicitação</h3>
+        </div>
+        <dl class="agendamento__lista-resumo">
+          <div><dt>Cliente</dt><dd id="resumo-nome">A definir</dd></div>
+          <div><dt>Serviço</dt><dd id="resumo-servico">A definir</dd></div>
+          <div><dt>Profissional</dt><dd id="resumo-profissional">Sem preferência</dd></div>
+          <div><dt>Data</dt><dd id="resumo-data">A definir</dd></div>
+          <div><dt>Horário</dt><dd id="resumo-horario">A definir</dd></div>
+        </dl>
+        <button class="botao botao--destaque agendamento__enviar" type="submit" form="form-agendamento">
+          <svg class="icone-whatsapp" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 2a9.8 9.8 0 0 0-8.4 14.9L2.3 21.8l5-1.3A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+            <path d="M8.6 7.4c-.2.2-.7.7-.7 1.7s.7 2.2.9 2.5c.2.3 1.5 2.4 3.7 3.3 1.8.8 2.2.6 2.6.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-.9.1-1-.1-.1-.3-.2-.5-.3l-1.5-.7c-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.2-.3.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.4.1-.6.3Z" fill="currentColor"/>
+          </svg>
+          Enviar solicitação pelo WhatsApp <span aria-hidden="true">→</span>
+        </button>
+        <p class="agendamento__aviso" id="aviso-agendamento" aria-live="polite">O horário será confirmado pela barbearia após o envio.</p>
+      </aside>
+    </div>
+  </dialog>
 
   <footer class="rodape">
     <div class="container rodape__conteudo">

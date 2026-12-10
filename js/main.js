@@ -5,10 +5,101 @@
 document.addEventListener("DOMContentLoaded", () => {
   configurarMenuMobile();
   configurarAnoAtual();
+  configurarAgendamento();
   configurarCarrosselDepoimentos();
   configurarCarrosselCortes();
   configurarAnimacoesDeRolagem();
 });
+
+/** Reúne os dados do cliente e prepara a solicitação para o WhatsApp. */
+function configurarAgendamento() {
+  const dialogo = document.querySelector("#modal-agendamento");
+  const formulario = document.querySelector("#form-agendamento");
+  const botoesAbrir = document.querySelectorAll("[data-abrir-agendamento]");
+  const botaoFechar = dialogo?.querySelector(".agendamento__fechar");
+  const aviso = document.querySelector("#aviso-agendamento");
+
+  if (!dialogo || !formulario || !botoesAbrir.length) return;
+
+  let ultimoAcionador;
+  const campoData = formulario.elements.data;
+  const agora = new Date();
+  campoData.min = [agora.getFullYear(), String(agora.getMonth() + 1).padStart(2, "0"), String(agora.getDate()).padStart(2, "0")].join("-");
+
+  botoesAbrir.forEach((botao) => {
+    botao.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      ultimoAcionador = botao;
+      if (!dialogo.open) dialogo.showModal();
+      formulario.elements.nome.focus();
+    });
+  });
+
+  botaoFechar?.addEventListener("click", () => dialogo.close());
+  dialogo.addEventListener("click", (evento) => {
+    if (evento.target === dialogo) dialogo.close();
+  });
+  dialogo.addEventListener("close", () => ultimoAcionador?.focus());
+
+  function atualizarResumo() {
+    const dados = new FormData(formulario);
+    const servicoSelecionado = formulario.querySelector('input[name="servico"]:checked');
+    const nome = String(dados.get("nome") || "").trim();
+    const data = String(dados.get("data") || "");
+
+    document.querySelector("#resumo-nome").textContent = nome || "A definir";
+    document.querySelector("#resumo-servico").textContent = servicoSelecionado
+      ? `${servicoSelecionado.value} — ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(servicoSelecionado.dataset.preco))}`
+      : "A definir";
+    document.querySelector("#resumo-profissional").textContent = dados.get("profissional") || "Sem preferência";
+    document.querySelector("#resumo-data").textContent = data
+      ? new Intl.DateTimeFormat("pt-BR").format(new Date(`${data}T12:00:00`))
+      : "A definir";
+    document.querySelector("#resumo-horario").textContent = dados.get("horario") || "A definir";
+  }
+
+  formulario.addEventListener("input", atualizarResumo);
+  formulario.addEventListener("change", atualizarResumo);
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    atualizarResumo();
+
+    const dados = new FormData(formulario);
+    const numeroDestino = String(dialogo.dataset.whatsapp || "").replace(/\D/g, "");
+    if (!numeroDestino || numeroDestino === "5500000000000") {
+      aviso.textContent = "O formulário está pronto. Configure o número real do WhatsApp da barbearia no atributo data-whatsapp do formulário para ativar o envio.";
+      aviso.classList.add("erro");
+      return;
+    }
+
+    const servicoSelecionado = formulario.querySelector('input[name="servico"]:checked');
+    const preco = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" })
+      .format(Number(servicoSelecionado.dataset.preco));
+    const observacoes = String(dados.get("observacoes") || "").trim();
+    const mensagem = [
+      "Olá! Gostaria de solicitar um agendamento:",
+      "",
+      `Nome: ${String(dados.get("nome")).trim()}`,
+      `Meu WhatsApp: ${String(dados.get("telefone")).trim()}`,
+      `Serviço: ${servicoSelecionado.value} (${preco})`,
+      `Profissional: ${dados.get("profissional")}`,
+      `Data desejada: ${new Intl.DateTimeFormat("pt-BR").format(new Date(`${dados.get("data")}T12:00:00`))}`,
+      `Horário desejado: ${dados.get("horario")}`,
+      ...(observacoes ? [`Observações: ${observacoes}`] : []),
+      "",
+      "Sei que o horário será confirmado pela barbearia."
+    ].join("\n");
+
+    const urlWhatsApp = `https://wa.me/${numeroDestino}?text=${encodeURIComponent(mensagem)}`;
+    const novaAba = window.open(urlWhatsApp, "_blank");
+    if (novaAba) novaAba.opener = null;
+    else window.location.assign(urlWhatsApp);
+
+    aviso.classList.remove("erro");
+    dialogo.close();
+  });
+}
 
 /** Controla a abertura e o fechamento da navegação em telas pequenas. */
 function configurarMenuMobile() {
