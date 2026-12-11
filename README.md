@@ -33,24 +33,6 @@ A landing page organiza as principais informações da barbearia em uma única p
 
 O site é estático: não exige instalação de dependências nem etapa de build.
 
-## Executar localmente
-
-Abra `index.html` no navegador. Para desenvolvimento, você também pode iniciar um servidor local, por exemplo com a extensão **Live Server** no VS Code.
-
-## Personalização antes de divulgar
-
-- **WhatsApp:** substitua `5500000000000` em `index.html` pelo telefone correto, incluindo código do país e DDD, somente com números.
-- **História e localização:** troque o texto demonstrativo da seção “Sobre nós” pelas informações reais da barbearia.
-- **Equipe:** acrescente nomes e descrições verdadeiras dos profissionais. Confirme especialidades e experiências antes de publicá-las.
-- **Preços e contato:** confirme os valores, endereço e horários de atendimento.
-- **Marca:** atualize o nome, título e descrição da página caso a identidade final seja diferente de “Pole Barber”.
-
-As imagens estão em `assets/images/` e o vídeo em `assets/videos/`. Ao trocar um arquivo, mantenha o caminho no HTML/CSS ou atualize também a referência correspondente.
-
-## Publicação
-
-Como o projeto não precisa de build, pode ser hospedado como site estático na **Vercel** ou no **GitHub Pages**. Para o GitHub Pages, selecione a branch `main` e a pasta raiz do repositório nas configurações de Pages.
-
 ## Visualizar projeto
 
 Acesse a versão publicada: [**Pole Barber — visualizar site**](https://modern-barber-phi.vercel.app/).
