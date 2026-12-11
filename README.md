@@ -3,7 +3,7 @@
 Uma página para apresentar a barbearia, seus profissionais e serviços, destacar cortes feitos em clientes e facilitar o agendamento pelo WhatsApp. O projeto usa uma identidade visual escura com detalhes dourados e se adapta a computadores, tablets e celulares.
 
 <p align="center">
-  <img src="assets/images/preview-site.png" alt="Prévia da landing page Pole Barber no navegador" width="900">
+  <img src="assets/images/preview.png" alt="Prévia da landing page Pole Barber no navegador" width="900">
 </p>
 
 ## Sobre o projeto
